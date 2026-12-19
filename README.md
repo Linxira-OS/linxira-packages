@@ -6,7 +6,9 @@ the transaction backend, and the desktop tools) together with detached
 signatures, a signed pacman database, and a `SHA256SUMS` manifest, so Linxira
 OS installations and ISO builds consume released artifacts reproducibly.
 
-- Repository URL: `https://linxira-os.github.io/linxira-packages/x86_64`
+- Repository URLs:
+  - `https://linxira-os.github.io/linxira-packages/x86_64`
+  - `https://linxira-os.github.io/linxira-packages/aarch64`
 - Signing key fingerprint: `E1A4155F457D1481CA85EE6BF9D157739534BC29`
   (signing subkey `D477286C296F1E1C35735E52B22DF3E636274191`)
 
@@ -23,19 +25,25 @@ SigLevel = Required DatabaseOptional
 
 ## Repository layout
 
-- `x86_64/*.pkg.tar.zst` and `x86_64/*.pkg.tar.zst.sig`: every package with its
-  detached signature.
-- `x86_64/linxira.db` / `x86_64/linxira.files`: pacman database and file list,
-  published as `.tar.zst` and signed (`.sig`).
-- `x86_64/linxira.gpg`: repository signing key.
-- `x86_64/SHA256SUMS`: SHA-256 manifest over the packages.
+- `x86_64/` and `aarch64/`: per-architecture pacman trees. Each contains
+  `*.pkg.tar.zst` plus detached `.sig`, signed `linxira.db` / `linxira.files`
+  (and `.tar.zst` variants), `linxira.gpg`, and `SHA256SUMS`.
+- Both trees contain the same 21 non-Zeta packages: 17 `arch=('any')` packages
+  share one artifact and 4 arch-specific packages (`calamares`,
+  `linxira-bio-sdk`, `linxira-hwd-detector`, `shelly`) are built natively for
+  x86_64 and aarch64.
+- Zeta (`linxira-zeta*`) is x86_64-only and stays in its separate `zeta-repo`
+  Release repository; it is not included in `aarch64/`.
 
 ## Publishing
 
 `.github/workflows/pages.yml` deploys the repository to GitHub Pages on every
 push to `main`. Release automation commits built packages and signatures to
 this repository (`publish(sync)` commits) and the workflow publishes the tree
-as-is; there is no separate build step on the Pages side.
+as-is; there is no separate build step on the Pages side. The upstream
+`packages` workflow builds x86_64 and aarch64 artifacts, verifies the aarch64
+repository database and dependency resolution with pacman, then updates both
+architecture trees here.
 
 ## Fetching packages for ISO builds
 
@@ -71,7 +79,9 @@ Usage: `fetch-linxira-packages.sh [--repo URL] [--arch x86_64] [--output DIR] [P
 签名的 pacman 数据库与 `SHA256SUMS` 清单，使 Linxira OS 安装与 ISO 构建可以从
 已发布产物可复现地获取。
 
-- 仓库地址：`https://linxira-os.github.io/linxira-packages/x86_64`
+- 仓库地址：
+  - `https://linxira-os.github.io/linxira-packages/x86_64`
+  - `https://linxira-os.github.io/linxira-packages/aarch64`
 - 签名密钥指纹：`E1A4155F457D1481CA85EE6BF9D157739534BC29`
   （签名子钥 `D477286C296F1E1C35735E52B22DF3E636274191`）
 
@@ -87,17 +97,22 @@ SigLevel = Required DatabaseOptional
 
 ## 仓库结构
 
-- `x86_64/*.pkg.tar.zst` 与 `x86_64/*.pkg.tar.zst.sig`：每个软件包及其分离签名。
-- `x86_64/linxira.db` / `x86_64/linxira.files`：pacman 数据库与文件列表，以
-  `.tar.zst` 形式发布并带签名（`.sig`）。
-- `x86_64/linxira.gpg`：仓库签名密钥。
-- `x86_64/SHA256SUMS`：覆盖全部软件包的 SHA-256 清单。
+- `x86_64/` 与 `aarch64/`：按架构划分的 pacman 仓库树。每个目录包含
+  `*.pkg.tar.zst` 与分离签名 `.sig`、签名的 `linxira.db` / `linxira.files`
+  （及其 `.tar.zst`）、`linxira.gpg` 和 `SHA256SUMS`。
+- 两棵树都覆盖同样的 21 个非 Zeta 软件包：17 个 `arch=('any')` 包共享同一产物，
+  4 个架构相关包（`calamares`、`linxira-bio-sdk`、`linxira-hwd-detector`、`shelly`）
+  分别在 x86_64 与 aarch64 原生构建。
+- Zeta（`linxira-zeta*`）仅提供 x86_64，仍在独立的 `zeta-repo` Release 仓库，
+  不进入 `aarch64/`。
 
 ## 发布方式
 
 `.github/workflows/pages.yml` 在每次推送到 `main` 时把仓库部署到 GitHub Pages。
 发布自动化会把构建好的软件包与签名提交进本仓库（`publish(sync)` 提交），工作流
-按原样发布整个目录树；Pages 侧没有独立构建步骤。
+按原样发布整个目录树；Pages 侧没有独立构建步骤。上游 `packages` 工作流先构建
+x86_64 与 aarch64 产物、用 pacman 验证 aarch64 仓库数据库与依赖解析，再同步两个
+架构目录。
 
 ## 为 ISO 构建获取软件包
 
