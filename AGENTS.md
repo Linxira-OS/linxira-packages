@@ -9,7 +9,7 @@
 - 归属:`owns: [package-repository-hosting, repository-metadata]`,lifecycle `active`。
 - **本仓是发布产物落点,不是构建仓**:包由 `packages` 仓 CI 构建 + 签名后,以 `publish(sync)` 提交推入本仓;
   Pages 侧无独立构建步骤,按原样发布目录树。
-- URL:`https://linxira-os.github.io/linxira-packages/x86_64`。
+- URL:`https://linxira.github.io/linxira-packages/x86_64`。
 - 签名密钥指纹:主钥 `E1A4155F457D1481CA85EE6BF9D157739534BC29`,签名子钥 `D477286C296F1E1C35735E52B22DF3E636274191`,
   UID `Linxira OS Release Signing <release@linxira.org>`。
 
@@ -35,7 +35,7 @@ sha256sum -c SHA256SUMS
 - 安装方:先装 `linxira-keyring`(随包分发签名密钥),再在 `/etc/pacman.conf` 启用:
   ```
   [linxira]
-  Server = https://linxira-os.github.io/linxira-packages/$arch
+  Server = https://linxira.github.io/linxira-packages/$arch
   SigLevel = Required DatabaseOptional
   ```
 - 发布自动化提交 `publish(sync)` 后由 `pages.yml` 发布;来源见 `packages/scripts/deploy-to-linxira-packages.sh`。
