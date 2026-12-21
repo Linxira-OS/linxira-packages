@@ -7,8 +7,8 @@ signatures, a signed pacman database, and a `SHA256SUMS` manifest, so Linxira
 OS installations and ISO builds consume released artifacts reproducibly.
 
 - Repository URLs:
-  - `https://linxira-os.github.io/linxira-packages/x86_64`
-  - `https://linxira-os.github.io/linxira-packages/aarch64`
+  - `https://linxira.github.io/linxira-packages/x86_64`
+  - `https://linxira.github.io/linxira-packages/aarch64`
 - Signing key fingerprint: `E1A4155F457D1481CA85EE6BF9D157739534BC29`
   (signing subkey `D477286C296F1E1C35735E52B22DF3E636274191`)
 
@@ -19,7 +19,7 @@ repository in `/etc/pacman.conf`:
 
 ```
 [linxira]
-Server = https://linxira-os.github.io/linxira-packages/$arch
+Server = https://linxira.github.io/linxira-packages/$arch
 SigLevel = Required DatabaseOptional
 ```
 
@@ -80,8 +80,8 @@ Usage: `fetch-linxira-packages.sh [--repo URL] [--arch x86_64] [--output DIR] [P
 已发布产物可复现地获取。
 
 - 仓库地址：
-  - `https://linxira-os.github.io/linxira-packages/x86_64`
-  - `https://linxira-os.github.io/linxira-packages/aarch64`
+  - `https://linxira.github.io/linxira-packages/x86_64`
+  - `https://linxira.github.io/linxira-packages/aarch64`
 - 签名密钥指纹：`E1A4155F457D1481CA85EE6BF9D157739534BC29`
   （签名子钥 `D477286C296F1E1C35735E52B22DF3E636274191`）
 
@@ -91,7 +91,7 @@ Usage: `fetch-linxira-packages.sh [--repo URL] [--arch x86_64] [--output DIR] [P
 
 ```
 [linxira]
-Server = https://linxira-os.github.io/linxira-packages/$arch
+Server = https://linxira.github.io/linxira-packages/$arch
 SigLevel = Required DatabaseOptional
 ```
 
