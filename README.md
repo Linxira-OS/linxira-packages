@@ -48,7 +48,7 @@ architecture trees here.
 ## Fetching packages for ISO builds
 
 `fetch-linxira-packages.sh` lives in
-[`linxira-iso-direct`](https://github.com/Linxira-OS/linxira-iso-direct)
+[`linxira-iso-direct`](https://github.com/Linxira/linxira-iso-direct)
 (`scripts/fetch-linxira-packages.sh`) and pulls the self-built package closure
 from this repository, so `build-direct-iso.sh` runs reproducibly from released
 artifacts instead of locally built `.pkg.tar.zst` files:
@@ -117,7 +117,7 @@ x86_64 与 aarch64 产物、用 pacman 验证 aarch64 仓库数据库与依赖�
 ## 为 ISO 构建获取软件包
 
 `fetch-linxira-packages.sh` 位于
-[`linxira-iso-direct`](https://github.com/Linxira-OS/linxira-iso-direct)
+[`linxira-iso-direct`](https://github.com/Linxira/linxira-iso-direct)
 （`scripts/fetch-linxira-packages.sh`），从本仓库拉取自研包闭包，使
 `build-direct-iso.sh` 可以从已发布产物可复现地构建，而不依赖本地构建的
 `.pkg.tar.zst`：
